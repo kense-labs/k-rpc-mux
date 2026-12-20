@@ -23,5 +23,12 @@ fn main() {
     var sv = rpc_mux::new_session(false, 2);
     let sc = rpc_mux::open_channel(sv, 64);
     assert(sc.ok && sc.channel_id == 2);
+    // diagnostic coverage
+    assert(rpc_mux::mux_diagnostic(0) == "ok");
+    assert(rpc_mux::mux_diagnostic(1) == "mux_session_closed");
+    assert(rpc_mux::mux_diagnostic(2) == "invalid_initial_credit");
+    assert(rpc_mux::mux_diagnostic(3) == "max_channels_reached");
+    assert(rpc_mux::mux_diagnostic(99) == "unknown_mux_error");
+    assert(rpc_mux::mux_diagnostic(-1) == "unknown_mux_error");
     print("E2E OK");
 }
