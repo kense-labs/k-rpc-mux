@@ -1,6 +1,6 @@
 # k-rpc-mux
 
-K0478 · 子流复用 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0478 · 子流复用 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 RPC 子流复用器（Mux）：单调递增通道 ID 分配、最大活跃通道上限、每通道流控信用额及关闭状态管理。
 
@@ -11,7 +11,7 @@ RPC 子流复用器（Mux）：单调递增通道 ID 分配、最大活跃通道
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import rpc_mux;`：
 
 ```sh
-k add kense-labs/k-rpc-mux --version "^0.1.0"
+k add kense-labs/k-rpc-mux --version "^0.1.1"
 k lock
 k audit
 ```
