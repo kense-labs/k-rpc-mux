@@ -1,6 +1,6 @@
 namespace rpc_mux;
 import std;
-import .internal.core;
+import .internal.rpc_mux_core;
 
 struct MuxSession {
     is_client:    bool = true,
@@ -41,7 +41,7 @@ fn open_channel(m: MuxSession&, init_credit: i64) -> ChannelResult {
     if m.active >= m.max_channels {
         return ChannelResult { ok: false, rc: 3, active: m.active, .. };
     }
-    let cid = core::next_chan_id(m.is_client, m.last_id);
+    let cid = rpc_mux_core::next_chan_id(m.is_client, m.last_id);
     m.last_id = cid;
     m.active += 1;
     return ChannelResult { ok: true, rc: 0, channel_id: cid, credit: init_credit, active: m.active };

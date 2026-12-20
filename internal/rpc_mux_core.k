@@ -1,4 +1,4 @@
-namespace core;
+namespace rpc_mux_core;
 import std;
 
 fn next_chan_id(is_client: bool, last_id: i64) -> i64 {
