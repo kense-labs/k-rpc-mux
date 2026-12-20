@@ -1,0 +1,8 @@
+{
+  "scope": "RPC 子流复用器（Mux）：单调递增通道 ID 分配、最大活跃通道上限、每通道流控信用额及关闭状态管理。",
+  "domain": "活跃通道数、最大通道上限、初始信用额边界及关闭后拒绝新通道组合。",
+  "mutant": [
+    "m.active >= m.max_channels",
+    "m.active > m.max_channels"
+  ]
+}
